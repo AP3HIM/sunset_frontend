@@ -1,0 +1,28 @@
+.ext-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.65); backdrop-filter: blur(2px);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.ext-modal {
+  background: #1a1425; color: #fff; border-radius: 16px;
+  padding: 28px; max-width: 480px; width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.ext-modal h2 { margin: 0 0 8px; font-size: 22px; }
+.ext-lead { margin: 0 0 18px; opacity: 0.85; line-height: 1.5; }
+.ext-steps { margin: 0 0 18px; padding-left: 20px; display: grid; gap: 16px; }
+.ext-steps li { line-height: 1.5; }
+.ext-steps li span { display: block; opacity: 0.75; font-size: 14px; margin: 2px 0 8px; }
+.ext-btn {
+  display: inline-block; padding: 10px 18px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.3); color: #fff;
+  text-decoration: none; font-weight: 700; font-size: 14px;
+}
+.ext-btn--primary {
+  background: linear-gradient(90deg, #ff7e5f, #feb47b);
+  color: #1a1425; border: none;
+}
+.ext-close {
+  background: none; border: none; color: #fff; opacity: 0.6;
+  cursor: pointer; font-size: 14px; padding: 0;
+}

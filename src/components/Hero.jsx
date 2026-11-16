@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../css/home.css";
+import ExtensionModal from "./ExtensionModal";
+import { DOWNLOAD_URL } from "../config";
 
 const DOWNLOAD_URL = "https://cdn.sunsetuploader.com/SunsetUploader%20Setup%201.0.2.exe";
 
@@ -28,6 +30,7 @@ const TikTokIcon = () => (
 
 export default function Hero() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showExt, setShowExt] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -44,8 +47,9 @@ export default function Hero() {
     if (!isLoggedIn) {
       e.preventDefault();
       navigate("/login");
+    } else {
+      setShowExt(true); // href downloads from the CDN, popup opens too
     }
-    // if logged in, the href takes over naturally
   };
 
   return (
@@ -96,6 +100,8 @@ export default function Hero() {
         </div>
       </div>
 
+    <ExtensionModal open={showExt} onClose={() => setShowExt(false)} />
+    
     </section>
   );
 }

@@ -11,6 +11,8 @@ import { motion } from "framer-motion";
 import { Download, Settings2 } from "lucide-react";
 import "../css/Upload.css";
 import "../css/hero.css"; // for popup styling
+import ExtensionModal from "../components/ExtensionModal";
+import { DOWNLOAD_URL, EXTENSION_STORE_URL } from "../config";
 
 // Steps shown in the "Tailor to your screen" wizard. Only TikTok's "Select
 // video" click still uses a recorded spot. Instagram's file picker is handled
@@ -32,12 +34,13 @@ const CALIBRATION_STEPS = {
 // Chrome Web Store page for the SunsetUploader Companion extension (unlisted).
 // Paste the link from the developer dashboard:
 // https://chromewebstore.google.com/detail/<extension-id>
-const EXTENSION_STORE_URL = "https://chromewebstore.google.com/detail/kfbhijfogikjkomlpoglpebolopbllip";
+
 
 const Upload = () => {
   const [isElectron, setIsElectron] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
+  const [showExt, setShowExt] = useState(false);
 
   const [video, setVideo] = useState(null);
   const [caption, setCaption] = useState('');
@@ -58,10 +61,10 @@ const Upload = () => {
   const handleDownloadClick = () => {
     if (!isLoggedIn) {
       setShowPopup(true);
-    } else {
-      window.location.href =
-        "https://cdn.sunsetuploader.com/SunsetUploader%20Setup%201.0.2.exe";
+      return;
     }
+    window.location.href = DOWNLOAD_URL; // CDN installer, same as before
+    setShowExt(true);                    // extension reminder pops up alongside
   };
 
   // If NOT in Electron, show download prompt
