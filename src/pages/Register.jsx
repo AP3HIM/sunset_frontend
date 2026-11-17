@@ -1,10 +1,22 @@
 import "../css/login.css";
-import "../css/hero.css"; // popup styles live here
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 import { register } from "../services/api";
+import HelpButton from "../components/HelpButton";
+
+const USERNAME_RE = /^[A-Za-z0-9_#]+$/;
+
+const validate = ({ username, password }) => {
+  if (!USERNAME_RE.test(username))
+    return "Username can only use letters, numbers, underscores, and #.";
+  if (!/[A-Z]/.test(password)) return "Password needs an uppercase letter.";
+  if (!/\d/.test(password)) return "Password needs a number.";
+  if (!/[^A-Za-z0-9]/.test(password))
+    return "Password needs a special character (! @ # $ % ^ & *).";
+  return null;
+};
 
 function Register() {
   const navigate = useNavigate();
@@ -17,12 +29,8 @@ function Register() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState("");
-  const [showPopup, setShowPopup] = useState(false);
-
-  useEffect(() => {
-    // show popup on mount
-    setShowPopup(true);
-  }, []);
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
 
   const handleChange = (e) => {
     setFormData((prev) => ({
@@ -41,19 +49,49 @@ function Register() {
       return;
     }
 
+    const problem = validate(formData);
+    if (problem) {
+      setError(problem);
+      toast.error(problem);
+      return;
+    }
+
+    setSubmitting(true);
     try {
-      const response = await register({
+      await register({
         username: formData.username,
         email: formData.email,
         password: formData.password,
       });
-      toast.success("Registration successful! Please check your email.");
-      navigate("/login");
+      setDone(true);
     } catch (err) {
       setError(err.message);
       toast.error(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  if (done) {
+    return (
+      <div className="login-page">
+        <div className="login-glass">
+          <h2>Check your email</h2>
+          <p>
+            We sent a verification link to <strong>{formData.email}</strong>.
+          </p>
+          <p style={{ opacity: 0.8 }}>
+            Click the link, then come back and log in. Can't find it? Check your
+            spam folder.
+          </p>
+          <button type="button" onClick={() => navigate("/login")}>
+            I verified, take me to login
+          </button>
+        </div>
+        <HelpButton />
+      </div>
+    );
+  }
 
   return (
     <div className="login-page">
@@ -69,6 +107,9 @@ function Register() {
             required
           />
         </div>
+        <p style={{ fontSize: "0.8rem", opacity: 0.75, margin: "0 0 8px" }}>
+          Username: letters, numbers, underscores, and # only.
+        </p>
         <div className="input-group">
           <input
             type="email"
@@ -96,6 +137,9 @@ function Register() {
             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
           </button>
         </div>
+        <p style={{ fontSize: "0.8rem", opacity: 0.75, margin: "0 0 8px" }}>
+          Password: 1 uppercase letter, 1 number, 1 special character.
+        </p>
         <div className="input-group">
           <input
             type={showConfirmPassword ? "text" : "password"}
@@ -116,37 +160,14 @@ function Register() {
         {error && (
           <p style={{ color: "#ff6b6b", fontSize: "0.9rem" }}>{error}</p>
         )}
-        <button type="submit">Register</button>
+        <button type="submit" disabled={submitting}>
+          {submitting ? "Creating account..." : "Register"}
+        </button>
+        <p style={{ fontSize: "0.9rem", marginTop: 12 }}>
+          Already have an account? <Link to="/login">Log in</Link>
+        </p>
       </form>
-
-      {/* Popup overlay */}
-      {showPopup && (
-        <div className="popup-overlay">
-          <div className="popup">
-            <h2>Before You Register</h2>
-            <p>
-              Please follow these rules when creating your account:
-            </p>
-            <ul style={{ textAlign: "left", marginBottom: "1rem", color: "#333" }}>
-              <li> Usernames may contain <b>letters</b>, <b>numbers</b>, <b>underscores</b>, and <b>hashtags</b>.</li>
-              <li> Passwords must include:</li>
-              <ul style={{ marginLeft: "1rem" }}>
-                <li>• At least one <b>uppercase letter</b></li>
-                <li>• At least one <b>digit</b></li>
-                <li>• At least one <b>special character</b> (e.g. ! @ # $ % ^ & *)</li>
-              </ul>
-            </ul>
-            <div className="popup-actions">
-              <button
-                className="popup-btn"
-                onClick={() => setShowPopup(false)}
-              >
-                Got it
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <HelpButton />
     </div>
   );
 }

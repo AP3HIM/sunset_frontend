@@ -5,8 +5,6 @@ import "../css/home.css";
 import ExtensionModal from "./ExtensionModal";
 import { DOWNLOAD_URL } from "../config";
 
-const DOWNLOAD_URL = "https://cdn.sunsetuploader.com/SunsetUploader%20Setup%201.0.2.exe";
-
 const YoutubeIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
     <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
@@ -46,7 +44,7 @@ export default function Hero() {
   const handleDownloadClick = (e) => {
     if (!isLoggedIn) {
       e.preventDefault();
-      navigate("/login");
+      navigate("/register");
     } else {
       setShowExt(true); // href downloads from the CDN, popup opens too
     }
