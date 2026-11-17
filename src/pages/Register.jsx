@@ -5,6 +5,7 @@ import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 import { register } from "../services/api";
 import HelpButton from "../components/HelpButton";
+import SunsetLoader from "../components/SunsetLoader";
 
 const USERNAME_RE = /^[A-Za-z0-9_#]+$/;
 
@@ -38,6 +39,11 @@ function Register() {
       [e.target.name]: e.target.value,
     }));
   };
+
+  useEffect(() => {
+      // wake the Render backend; any request works, even a 404
+      fetch("https://sunset-backend.onrender.com/", { mode: "no-cors" }).catch(() => {});
+    }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -168,6 +174,7 @@ function Register() {
         </p>
       </form>
       <HelpButton />
+      {submitting && <SunsetLoader />}
     </div>
   );
 }

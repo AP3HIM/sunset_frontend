@@ -50,6 +50,11 @@ export default function Hero() {
     }
   };
 
+  useEffect(() => {
+    // wake the Render backend; any request works, even a 404
+    fetch("https://sunset-backend.onrender.com/", { mode: "no-cors" }).catch(() => {});
+  }, []);
+
   return (
     <section className="hero-section">
       <div className="hero-gradient-bg" />

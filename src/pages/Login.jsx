@@ -18,6 +18,11 @@ function Login() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  useEffect(() => {
+      // wake the Render backend; any request works, even a 404
+      fetch("https://sunset-backend.onrender.com/", { mode: "no-cors" }).catch(() => {});
+    }, []);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
