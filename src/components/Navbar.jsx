@@ -50,6 +50,7 @@ function Navbar() {
           <li><Link to="/" onClick={closeMenu}>Home</Link></li>
           <li><Link to="/upload" onClick={closeMenu}>Upload</Link></li>
           <li><Link to="/demo" onClick={closeMenu}>Demo</Link></li>
+          <li><Link to="/jobs" onClick={closeMenu}>Jobs</Link></li>
 
           {/* Auth — identical logic to original */}
           {isLoggedIn ? (

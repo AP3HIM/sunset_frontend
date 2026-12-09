@@ -1,6 +1,7 @@
 console.log("SunsetUploader: Instagram content script loaded");
 
 let sunsetIGStarted = false;
+const CREATE_ICON_LABELS = ["New post", "Post", "Create"];
 
 chrome.runtime.onMessage.addListener((message) => {
   if (message.type !== "START_IG_UPLOAD") return;
@@ -225,14 +226,19 @@ function newTextsSinceBaseline() {
 }
 
 function findCreateButton() {
-  const svg = document.querySelector('svg[aria-label="New post"]');
-  return svg ? (svg.closest('[aria-selected]') || svg) : null;
+  for (const label of CREATE_ICON_LABELS) {
+    const svg = document.querySelector(`svg[aria-label="${label}"]`);
+    if (svg) {
+      return svg.closest('a, [role="link"], [role="button"], [aria-selected]') || svg;
+    }
+  }
+  return null;
 }
 
 function findPostOption() {
   const els = document.querySelectorAll('span, [role="menuitem"], [role="button"], a');
   for (const el of els) {
-    if (normText(el).toLowerCase() === "post") return el;
+    if (normText(el).toLowerCase() === "post" && isShown(el)) return el;
   }
   return null;
 }
