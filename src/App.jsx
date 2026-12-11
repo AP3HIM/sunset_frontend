@@ -21,6 +21,7 @@ import Blog from "./pages/legal/Blog";
 import Socials from "./pages/legal/Socials";
 import News from "./pages/legal/News";
 import Jobs from "./pages/Jobs";
+import Thanks from "./pages/Thanks";
 
 import "./css/app.css";
 import { Toaster } from 'react-hot-toast';
@@ -54,6 +55,7 @@ function App() {
           <Route path="*" element={<ErrorPage />} />
           <Route path="/demo" element={<Demo />} />
           <Route path="/jobs" element={<Jobs />} />
+          <Route path="/thanks" element={<Thanks />} />
         </Routes>
         <Toaster position="top-right" />
       </div>

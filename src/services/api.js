@@ -67,3 +67,16 @@ export async function uploadFileToR2(uploadUrl, file) {
   if (!res.ok) throw new Error("Upload to R2 failed");
   return true;
 }
+
+export async function getMe() {
+  const token = localStorage.getItem("authToken");
+  if (!token) return null;
+  try {
+    const res = await fetch(`${API_BASE}/billing/me/`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    return res.ok ? res.json() : null;
+  } catch {
+    return null;
+  }
+}

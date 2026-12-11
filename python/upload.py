@@ -33,7 +33,7 @@ print("Raw sys.argv:", sys.argv)
 # Platforms this release supports. YouTube and X are not part of the Chrome
 # extension, so anything else is skipped with a clear message instead of
 # half-running and typing into the wrong window.
-SUPPORTED_PLATFORMS = ["tiktok", "instagram"]
+SUPPORTED_PLATFORMS = ["tiktok", "instagram", "twitter"]
 
 # The extension's Chrome Web Store page. Paste the link from the developer
 # dashboard: https://chromewebstore.google.com/detail/<extension-id>

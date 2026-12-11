@@ -1,35 +1,26 @@
 {
   "manifest_version": 3,
   "name": "SunsetUploader Companion",
-  "description": "Companion for the SunsetUploader desktop app. Helps it upload your own videos to TikTok and Instagram.",
-  "version": "1.0.0",
+  "description": "Companion for the SunsetUploader desktop app. Helps it upload your own videos to TikTok, Instagram, and X.",
+  "version": "1.0.1",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": [
-    "storage"
-  ],
+  "permissions": ["storage"],
   "host_permissions": [
     "https://www.tiktok.com/*",
     "https://www.instagram.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*",
     "http://127.0.0.1:8765/*"
   ],
-  "background": {
-    "service_worker": "background.js"
-  },
-  "action": {
-    "default_title": "SunsetUploader Companion"
-  },
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "SunsetUploader Companion" },
   "content_scripts": [
-    {
-      "matches": ["https://www.tiktok.com/*"],
-      "js": ["content/tiktok.js"]
-    },
-    {
-      "matches": ["https://www.instagram.com/*"],
-      "js": ["content/instagram.js"]
-    }
+    { "matches": ["https://www.tiktok.com/*"], "js": ["content/tiktok.js"] },
+    { "matches": ["https://www.instagram.com/*"], "js": ["content/instagram.js"] },
+    { "matches": ["https://x.com/*", "https://twitter.com/*"], "js": ["content/twitter.js"] }
   ]
 }
